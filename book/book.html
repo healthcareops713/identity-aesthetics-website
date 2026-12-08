@@ -5,21 +5,27 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Book an Appointment | Identity Aesthetics</title>
 <meta name="description" content="Book Botox, lasers, facials, wellness and telehealth visits at Identity Aesthetics in Conroe, Houston, Fulshear and Katy.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/great-vibes@5/latin-400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cormorant-garamond@5/latin-500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cormorant-garamond@5/latin-600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cormorant-garamond@5/latin-500-italic.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jost@5/latin-400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jost@5/latin-500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jost@5/latin-600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cinzel@5/latin-600.css">
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#F7F3EC;font-family:Jost,sans-serif;color:#1B1712}
+body{margin:0;background:#F7F3EC;font-family:var(--body);color:#1B1712}
 a{color:#8A6A2C}
 button{font-family:inherit}
 .wrap{max-width:1120px;margin:0 auto;padding-left:24px;padding-right:24px}
 header{background:#141210;color:#F7F3EC}
 .top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding-top:22px;padding-bottom:22px}
 .brand{display:flex;align-items:baseline;gap:12px;text-decoration:none;color:#F7F3EC}
-.brand b{font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:600;letter-spacing:3px}
+.brand b{font-family:var(--display);font-size:30px;font-weight:600;letter-spacing:3px}
 .brand span{font-size:13px;letter-spacing:3px;color:#CDB98C}
 .phone{color:#CDB98C;font-size:15px;text-decoration:none}
-h1{margin:0;font-family:'Cormorant Garamond',serif;font-size:52px;font-weight:500;line-height:1.05}
+h1{margin:0;font-family:var(--display);font-size:52px;font-weight:500;line-height:1.05}
 .lead{margin:10px 0 0;font-size:17px;color:#D9D2C5}
 .hero{padding-top:28px;padding-bottom:34px}
 .step{margin:0 0 12px;font-size:13px;font-weight:600;letter-spacing:2px;color:#6B6255}
@@ -31,7 +37,7 @@ h1{margin:0;font-family:'Cormorant Garamond',serif;font-size:52px;font-weight:50
 .tabs{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:18px;border-bottom:1px solid #E4DCCD}
 .tab{border:1px solid #D8CDB8;background:#fff;color:#1B1712;border-radius:999px;padding:10px 18px;font-size:15px;font-weight:500;cursor:pointer;min-height:44px}
 .tab.on{background:#141210;color:#F7F3EC;border-color:#141210}
-h3{margin:30px 0 14px;font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:600}
+h3{margin:30px 0 14px;font-family:var(--display);font-size:30px;font-weight:600}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
 .card{background:#fff;border:1px solid #E8E0D1;border-radius:14px;padding:18px 20px;display:flex;flex-direction:column}
 .card:hover{border-color:#CDB98C;box-shadow:0 6px 22px rgba(27,23,18,.08)}
@@ -86,7 +92,7 @@ main{padding-bottom:130px}
 /* ---------- holiday promo (matches /holiday-promo) ---------- */
 .promo{display:block;margin-top:22px;border-radius:24px;padding:34px 30px 30px;color:#F7F3EC;background:radial-gradient(700px 300px at 85% 0%,rgba(243,210,122,.10),transparent 60%),linear-gradient(170deg,#12503B,#071F18);box-shadow:0 30px 70px rgba(7,31,24,.35);overflow:hidden;position:relative}
 .promo .k{display:inline-block;font-size:11px;font-weight:600;letter-spacing:2.4px;color:#ECD9AE;border:1px solid rgba(226,196,140,.55);border-radius:999px;padding:6px 14px}
-.promo h2{margin:14px 0 4px;font-family:'Cormorant Garamond',serif;font-size:40px;font-weight:500;line-height:1.05}
+.promo h2{margin:14px 0 4px;font-family:var(--display);font-size:40px;font-weight:500;line-height:1.05}
 .promo h2 i{color:#D9B877}
 .promo .sub{margin:0 0 22px;color:#C9D3CC;font-size:15px}
 .pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;perspective:1000px}
@@ -98,9 +104,9 @@ main{padding-bottom:130px}
 .pcard:hover{border-color:var(--goldline)}
 .pcard.sel{box-shadow:0 0 0 2px #F3D27A,0 30px 80px rgba(243,210,122,.25)}
 .ptag{display:inline-block;font-size:10px;font-weight:600;letter-spacing:2.2px;color:#ECD9AE;border:1px solid rgba(226,196,140,.55);border-radius:999px;padding:5px 11px}
-.pname{display:block;margin:14px 0 10px;font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:600}
-.pprice{font-family:'Cormorant Garamond',serif;font-size:58px;line-height:1;font-weight:600;background:linear-gradient(#FFF3D2,#C39C5C 70%,#8A6A35);-webkit-background-clip:text;background-clip:text;color:transparent}
-.punit{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:19px;color:#ECD9AE;margin-left:6px}
+.pname{display:block;margin:14px 0 10px;font-family:var(--display);font-size:28px;font-weight:600}
+.pprice{font-family:var(--display);font-size:58px;line-height:1;font-weight:600;background:linear-gradient(#FFF3D2,#C39C5C 70%,#8A6A35);-webkit-background-clip:text;background-clip:text;color:transparent}
+.punit{font-family:var(--display);font-style:italic;font-size:19px;color:#ECD9AE;margin-left:6px}
 .pnote{display:block;margin-top:8px;font-size:13px;color:#D2DAD4}
 .pcard .go{display:inline-block;margin-top:14px;font-size:13px;font-weight:600;letter-spacing:1px;color:#F3D27A}
 .pcard .go::after{content:" \2192";display:inline-block;transition:transform .25s}
@@ -110,6 +116,14 @@ main{padding-bottom:130px}
 @media(max-width:860px){.pgrid{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.pgrid{grid-template-columns:1fr}.promo h2{font-size:32px}.pprice{font-size:48px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+body{--display:'Cormorant Garamond',Georgia,serif;--body:'Jost',system-ui,sans-serif;--script:'Great Vibes',cursive;--mark:'Cinzel',Georgia,serif}
+.brand b{font-family:var(--mark);letter-spacing:4px}
+.acc{font-family:var(--script);font-style:italic;font-weight:500;color:#D9B877}
+body .acc{font-style:normal;font-weight:400;font-size:1.35em;line-height:.8}
+h1 .acc{color:#E5C98C}
+
+.ptag,.promo .k,.step{font-family:var(--mark);letter-spacing:2.6px}
 </style>
 </head>
 <body>
@@ -119,7 +133,7 @@ main{padding-bottom:130px}
 <a class="phone" href="tel:+17132686963">Questions? Call or text 713-268-6963</a>
 </div>
 <div class="wrap hero">
-<h1>Book your appointment</h1>
+<h1>Book your <span class="acc">appointment</span></h1>
 <p class="lead">Pick a location, choose a treatment, then select your time.</p>
 </div>
 </header>
@@ -133,7 +147,7 @@ main{padding-bottom:130px}
 <div class="tabs" id="tabs"></div>
 <div id="promo" class="promo">
 <span class="k">HOLIDAY PROMOTION &middot; THROUGH DEC 24</span>
-<h2>The Holiday <i>Neurotoxin Event</i></h2>
+<h2>The Holiday <i class="acc">Neurotoxin Event</i></h2>
 <p class="sub">Tap an offer to start booking. Neurotoxin: 30-unit minimum purchase.</p>
 <div class="pgrid">
 <button class="pcard red" data-offer="Xeomin $11 per unit"><span class="ptag">HOLIDAY FEATURE</span><span class="pname">Xeomin</span><span class="pprice">$11</span><span class="punit">per unit</span><span class="pnote">30-unit minimum purchase</span><span class="go">Book this offer</span></button>
