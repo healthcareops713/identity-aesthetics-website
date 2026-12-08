@@ -187,7 +187,7 @@ function render(){
   avail.filter(function(s){return s.cat===c.id}).forEach(function(s){
    var on=S.pick&&S.pick.name===s.name;
    var d=el('div','card'+(on?' on':''),'<div class="row"><span class="nm">'+esc(s.name)+'</span><span class="pr">'+esc(s.price)+'</span></div><p class="ds">'+esc(s.desc)+'</p><div class="ft"><span class="du">'+s.dur+'</span></div>');
-   var b=el('button','book','Book');b.onclick=function(){goBook()};
+   var b=el('button','book','Book');b.onclick=function(){goBook(s.name)};
    d.querySelector('.ft').appendChild(b);g.appendChild(d)});
   list.appendChild(g)});
  var bar=document.getElementById('bar');
@@ -197,11 +197,18 @@ function render(){
   document.getElementById('barPrice').textContent='· '+S.pick.price;
   document.getElementById('barGo').href=S.pick.url;document.getElementById('barTip').textContent='On the next screen, tap “'+S.pick.name+'”';bar.classList.add('show')}else bar.classList.remove('show');
 }
-function goBook(){window.location.href=DATA.menu[S.loc];}
-document.getElementById('promoBtn').onclick=function(){goBook()};
+var SVCID=/*SVCMAP*/{};
+var CARD={"Consultation":"1541199614","Good Faith Exam":"1541084386","Filler Correction Consultation":"1541084270","PDO Thread Lift Consultation":"1541084326","Botox, Dysport, Jeuveau & Xeomin":"1540308952","Dermal Fillers":"1541084268","Kybella":"1541198843","LaseMD Laser Rejuvenation":"1541084204","Sciton BBL Photofacial":"1541198847","Sciton ProFractional":"1541199520","Sciton MicroLaserPeel":"1541199521","Laser Hair Reduction":"1541198846","Ultherapy":"1541199522","EVO Microneedling":"1541083247","EVO Microneedling with PRP":"1541198845","VelaShape Body Contouring":"1541084357","Custom Signature Facial":"1541083273","Glo2Facial":"1541084239","Custom Chemical Peel":"1541083433","Underarm Brightening Peel":"1541084360","Bikini Line Brightening Peel":"1541084361","Dermaplaning":"1541083364","Eyebrow Wax":"1541199523","Brow Lamination":"1541199524","Brow Wax, Lamination & Tint":"1541199552","Lash Lift & Tint":"1541199525","Waxing":"1541199615","Female Follow-up Pellet":"1541198841","Male Pellet Procedure":"1541198839","Vaginal Rejuvenation":"1541198842","ED Shockwave Therapy":"1541199527","PRP Hair Restoration":"1541084298","Peptide Therapy":"1540243427","Medical Weight Loss (GLP-1)":"1540243387","Hormone Replacement Therapy (HRT)":"1540243421","Peptide Therapy Consult":"1540243427","Hormone Optimization Consult":"1540243421","ED Consult":"1540243390","__holiday":"1541203493"};
+function goBook(name){
+ var menu=DATA.menu[S.loc], num=CARD[name], enc=num&&SVCID[S.loc]&&SVCID[S.loc][num];
+ if(!enc){window.location.href=menu;return;}
+ var q=menu.split('?')[1]||'';
+ window.location.href='https://www.optimantra.com/optimus/patient/patientaccess/practsNslotsNEW?sid='+encodeURIComponent(enc)+'&unCryptedSid='+num+'&'+q+'&addOnSids=&clienttzoffset='+(new Date().getTimezoneOffset());
+}
+document.getElementById('promoBtn').onclick=function(){goBook('__holiday')};
 render();
 
-[].forEach.call(document.querySelectorAll('.pcard'),function(p){p.onclick=function(){goBook()}});
+[].forEach.call(document.querySelectorAll('.pcard'),function(p){p.onclick=function(){goBook('__holiday')}});
 (function(){
  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
  document.addEventListener('pointerdown',function(e){var t=e.target.closest&&e.target.closest('.chip,.tab,.book,.pcard');if(!t||reduce)return;var r=t.getBoundingClientRect(),s=Math.max(r.width,r.height)*2.2,d=document.createElement('span');d.className='ripple';d.style.left=e.clientX+'px';d.style.top=e.clientY+'px';d.style.width=d.style.height=s+'px';document.body.appendChild(d);setTimeout(function(){d.remove()},700)});
