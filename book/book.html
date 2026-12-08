@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book an Appointment | Identity Aesthetics</title>
+<meta name="description" content="Book Botox, lasers, facials, wellness and telehealth visits at Identity Aesthetics in Conroe, Houston, Fulshear and Katy.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#F7F3EC;font-family:Jost,sans-serif;color:#1B1712}
+a{color:#8A6A2C}
+button{font-family:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding-left:24px;padding-right:24px}
+header{background:#141210;color:#F7F3EC}
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding-top:22px;padding-bottom:22px}
+.brand{display:flex;align-items:baseline;gap:12px;text-decoration:none;color:#F7F3EC}
+.brand b{font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:600;letter-spacing:3px}
+.brand span{font-size:13px;letter-spacing:3px;color:#CDB98C}
+.phone{color:#CDB98C;font-size:15px;text-decoration:none}
+h1{margin:0;font-family:'Cormorant Garamond',serif;font-size:52px;font-weight:500;line-height:1.05}
+.lead{margin:10px 0 0;font-size:17px;color:#D9D2C5}
+.hero{padding-top:28px;padding-bottom:34px}
+.step{margin:0 0 12px;font-size:13px;font-weight:600;letter-spacing:2px;color:#6B6255}
+.locs{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+.chip{text-align:left;cursor:pointer;border-radius:14px;padding:14px 16px;min-height:64px;background:#fff;color:#1B1712;border:1px solid #E0D6C4}
+.chip:hover{border-color:#A5823D}
+.chip.on{background:#141210;color:#F7F3EC;border-color:#141210}
+.chip b{display:block;font-size:17px}.chip small{display:block;font-size:13px;margin-top:3px;opacity:.75}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:18px;border-bottom:1px solid #E4DCCD}
+.tab{border:1px solid #D8CDB8;background:#fff;color:#1B1712;border-radius:999px;padding:10px 18px;font-size:15px;font-weight:500;cursor:pointer;min-height:44px}
+.tab.on{background:#141210;color:#F7F3EC;border-color:#141210}
+h3{margin:30px 0 14px;font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
+.card{background:#fff;border:1px solid #E8E0D1;border-radius:14px;padding:18px 20px;display:flex;flex-direction:column}
+.card:hover{border-color:#CDB98C;box-shadow:0 6px 22px rgba(27,23,18,.08)}
+.card.on{border-color:#A5823D;box-shadow:0 0 0 2px #A5823D}
+.row{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.nm{font-size:17px;font-weight:600;line-height:1.3}.pr{font-size:17px;font-weight:600;color:#8A6A2C;white-space:nowrap}
+.ds{margin:6px 0 14px;font-size:14px;line-height:1.45;color:#5C544A}
+.ft{display:flex;justify-content:space-between;align-items:center;margin-top:auto}
+.du{font-size:13px;color:#6B6255}
+.book{border:0;border-radius:999px;padding:10px 22px;font-size:15px;font-weight:600;cursor:pointer;min-height:44px;background:#A5823D;color:#fff;text-decoration:none;display:inline-flex;align-items:center}
+.note{margin:28px 0 0;font-size:16px;color:#6B6255}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#141210;color:#F7F3EC;box-shadow:0 -6px 24px rgba(0,0,0,.18);display:none}
+.bar.show{display:block}
+.bar .in{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;padding-top:16px;padding-bottom:16px}
+.bar small{display:block;font-size:13px;color:#CDB98C;letter-spacing:1px}
+.bar strong{display:block;font-size:18px}.bar em{color:#CDB98C;font-style:normal;font-weight:500}
+.bar .book{padding:14px 30px;font-size:16px}
+main{padding-bottom:130px}
+@media(max-width:600px){h1{font-size:40px}.grid{grid-template-columns:1fr}.bar .book{width:100%;justify-content:center}}
+
+/* ---------- interactive layer ---------- */
+:root{--gold1:#FFF3D2;--gold2:#C39C5C;--gold3:#8A6A35;--goldline:rgba(243,210,122,.9)}
+.chip,.tab,.book,.card,.pcard{position:relative;overflow:hidden;transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s,border-color .25s,background .25s,color .25s}
+.chip::before{content:"";position:absolute;left:0;top:0;height:3px;width:0;background:linear-gradient(90deg,#C39C5C,#F3D27A,#C39C5C);transition:width .35s ease}
+.chip:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(27,23,18,.12)}
+.chip:hover::before{width:100%}
+.chip.on{box-shadow:0 0 0 2px #C39C5C,0 14px 30px rgba(20,18,16,.28)}
+.chip.on::before{width:100%}
+.chip.on::after{content:"\2713";position:absolute;right:12px;top:10px;width:22px;height:22px;border-radius:50%;background:linear-gradient(#F3D27A,#A5823D);color:#141210;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;animation:pop .35s cubic-bezier(.2,1.6,.4,1)}
+.tab:hover{border-color:#C39C5C;transform:translateY(-2px);box-shadow:0 6px 16px rgba(165,130,61,.18)}
+.tab.on{box-shadow:0 0 0 2px rgba(195,156,92,.55),0 8px 20px rgba(20,18,16,.22)}
+.book{background:linear-gradient(135deg,#C9A458,#A5823D 55%,#8A6A2C);box-shadow:0 4px 14px rgba(165,130,61,.28)}
+.book::after{content:"";position:absolute;top:0;left:-75%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);transition:left .6s ease}
+.book:hover{transform:translateY(-2px) scale(1.03);box-shadow:0 10px 24px rgba(165,130,61,.45);background:linear-gradient(135deg,#D8B566,#B08B42 55%,#8A6A2C)}
+.book:hover::after{left:125%}
+.book:active{transform:translateY(0) scale(.98)}
+.chip:focus-visible,.tab:focus-visible,.book:focus-visible,.pcard:focus-visible{outline:none;box-shadow:0 0 0 3px #F7F3EC,0 0 0 6px #C39C5C}
+.card{background:radial-gradient(420px circle at var(--mx,50%) var(--my,-40%),rgba(243,210,122,.16),transparent 45%),#fff}
+.card:hover{transform:translateY(-4px)}
+.card.on{animation:glow 2.2s ease-in-out infinite}
+.card.on .book{background:linear-gradient(135deg,#2a2622,#141210)}
+.grid .card{animation:rise .45s both}
+.ripple{position:fixed;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(243,210,122,.55),rgba(243,210,122,0) 70%);transform:translate(-50%,-50%) scale(0);animation:ripple .65s ease-out forwards;z-index:9999}
+.bar.show{animation:slideup .45s cubic-bezier(.2,.8,.2,1)}
+.bar #barGo{animation:beacon 2s ease-in-out infinite}
+@keyframes ripple{to{transform:translate(-50%,-50%) scale(1);opacity:0}}
+@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes glow{0%,100%{box-shadow:0 0 0 2px #A5823D,0 10px 26px rgba(165,130,61,.18)}50%{box-shadow:0 0 0 2px #F3D27A,0 14px 36px rgba(165,130,61,.38)}}
+@keyframes slideup{from{transform:translateY(100%)}to{transform:none}}
+@keyframes beacon{0%,100%{box-shadow:0 0 0 0 rgba(243,210,122,.55)}50%{box-shadow:0 0 0 10px rgba(243,210,122,0)}}
+/* ---------- holiday promo (matches /holiday-promo) ---------- */
+.promo{display:block;margin-top:22px;border-radius:24px;padding:34px 30px 30px;color:#F7F3EC;background:radial-gradient(700px 300px at 85% 0%,rgba(243,210,122,.10),transparent 60%),linear-gradient(170deg,#12503B,#071F18);box-shadow:0 30px 70px rgba(7,31,24,.35);overflow:hidden;position:relative}
+.promo .k{display:inline-block;font-size:11px;font-weight:600;letter-spacing:2.4px;color:#ECD9AE;border:1px solid rgba(226,196,140,.55);border-radius:999px;padding:6px 14px}
+.promo h2{margin:14px 0 4px;font-family:'Cormorant Garamond',serif;font-size:40px;font-weight:500;line-height:1.05}
+.promo h2 i{color:#D9B877}
+.promo .sub{margin:0 0 22px;color:#C9D3CC;font-size:15px}
+.pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;perspective:1000px}
+.pcard{cursor:pointer;text-align:left;font-family:inherit;color:#F7F3EC;border-radius:22px;padding:22px 22px 20px;border:1px solid rgba(226,196,140,.4);background:linear-gradient(155deg,#0D3327,#06140F);box-shadow:0 30px 70px rgba(0,0,0,.4);transform-style:preserve-3d;will-change:transform}
+.pcard.red{background:linear-gradient(155deg,#C0283A,#640D19);border-color:var(--goldline);box-shadow:0 34px 90px rgba(179,32,46,.35)}
+.pcard.wide{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;background:linear-gradient(120deg,#0D3327,#06140F 60%,#3D0911);border-color:rgba(243,210,122,.75)}
+.pcard::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(300px circle at var(--gx,50%) var(--gy,0%),rgba(255,243,210,.22),transparent 55%);opacity:0;transition:opacity .3s}
+.pcard:hover::before{opacity:1}
+.pcard:hover{border-color:var(--goldline)}
+.pcard.sel{box-shadow:0 0 0 2px #F3D27A,0 30px 80px rgba(243,210,122,.25)}
+.ptag{display:inline-block;font-size:10px;font-weight:600;letter-spacing:2.2px;color:#ECD9AE;border:1px solid rgba(226,196,140,.55);border-radius:999px;padding:5px 11px}
+.pname{display:block;margin:14px 0 10px;font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:600}
+.pprice{font-family:'Cormorant Garamond',serif;font-size:58px;line-height:1;font-weight:600;background:linear-gradient(#FFF3D2,#C39C5C 70%,#8A6A35);-webkit-background-clip:text;background-clip:text;color:transparent}
+.punit{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:19px;color:#ECD9AE;margin-left:6px}
+.pnote{display:block;margin-top:8px;font-size:13px;color:#D2DAD4}
+.pcard .go{display:inline-block;margin-top:14px;font-size:13px;font-weight:600;letter-spacing:1px;color:#F3D27A}
+.pcard .go::after{content:" \2192";display:inline-block;transition:transform .25s}
+.pcard:hover .go::after{transform:translateX(5px)}
+.promo .foot{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;margin-top:22px}
+.promo .foot small{color:#AFC0B6;font-size:13px}
+@media(max-width:860px){.pgrid{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.pgrid{grid-template-columns:1fr}.promo h2{font-size:32px}.pprice{font-size:48px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap top">
+<a class="brand" href="https://713botoxme.com/"><b>IDENTITY</b><span>AESTHETICS</span></a>
+<a class="phone" href="tel:+17132686963">Questions? Call or text 713-268-6963</a>
+</div>
+<div class="wrap hero">
+<h1>Book your appointment</h1>
+<p class="lead">Pick a location, choose a treatment, then select your time.</p>
+</div>
+</header>
+<main>
+<section class="wrap" style="padding-top:28px">
+<p class="step">1. CHOOSE A LOCATION</p>
+<div class="locs" id="locs"></div>
+</section>
+<section class="wrap" style="padding-top:30px">
+<p class="step">2. CHOOSE A TREATMENT</p>
+<div class="tabs" id="tabs"></div>
+<div id="promo" class="promo">
+<span class="k">HOLIDAY PROMOTION &middot; THROUGH DEC 24</span>
+<h2>The Holiday <i>Neurotoxin Event</i></h2>
+<p class="sub">Tap an offer to start booking. Neurotoxin: 30-unit minimum purchase.</p>
+<div class="pgrid">
+<button class="pcard red" data-offer="Xeomin $11 per unit"><span class="ptag">HOLIDAY FEATURE</span><span class="pname">Xeomin</span><span class="pprice">$11</span><span class="punit">per unit</span><span class="pnote">30-unit minimum purchase</span><span class="go">Book this offer</span></button>
+<button class="pcard" data-offer="Jeuveau $14 per unit"><span class="ptag">HOLIDAY PRICE</span><span class="pname">Jeuveau</span><span class="pprice">$14</span><span class="punit">per unit</span><span class="pnote">30-unit minimum purchase</span><span class="go">Book this offer</span></button>
+<button class="pcard" data-offer="Botox $15 per unit"><span class="ptag">HOLIDAY PRICE</span><span class="pname">Botox</span><span class="pprice">$15</span><span class="punit">per unit</span><span class="pnote">30-unit minimum purchase</span><span class="go">Book this offer</span></button>
+<button class="pcard wide" data-offer="$100 off every dermal filler (buy 2+ syringes)"><span><span class="ptag">DERMAL FILLER BONUS</span><span class="pname" style="font-size:32px">Save $100 off every dermal filler</span><span class="punit" style="margin:0">when you buy 2 or more syringes</span></span><span style="text-align:right"><span class="pprice">$100</span><span class="pnote" style="letter-spacing:2px">OFF EVERY SYRINGE</span></span></button>
+</div>
+<div class="foot"><small>Holiday pricing through December 24, 2026 at Conroe, Houston, Fulshear and Katy. Cannot be combined with any other offer. Not valid at Kingwood.</small><button class="book" id="promoBtn" style="padding:14px 30px;font-size:16px;min-height:48px">Book the promotion</button></div>
+</div>
+<div id="list"></div>
+</section>
+</main>
+<div class="bar" id="bar"><div class="wrap in">
+<div><small id="barLoc"></small><strong><span id="barName"></span> <em id="barPrice"></em></strong></div>
+<div style="text-align:right"><a class="book" id="barGo" href="#" target="_blank" rel="noopener">Choose a time</a><small id="barTip" style="display:block;margin-top:6px;color:#D9D2C5;letter-spacing:0"></small></div>
+</div></div>
+<script>
+var DATA={"items":[{"cat":"consult","name":"Consultation","price":"$50","dur":"30 min","desc":"Meet with our team to plan your treatment.","at":["conroe","houston","fulshear","katy"]},{"cat":"consult","name":"Good Faith Exam","price":"$50","dur":"20 min","desc":"Yearly medical review, required before med spa treatments.","at":["conroe","houston","fulshear","katy"]},{"cat":"consult","name":"Filler Correction Consultation","price":"$50","dur":"60 min","desc":"Review existing filler and whether dissolving is right for you.","at":["conroe","houston","fulshear","katy"]},{"cat":"consult","name":"PDO Thread Lift Consultation","price":"$50","dur":"60 min","desc":"Talk through lifting and tightening with PDO threads.","at":["conroe","houston","fulshear","katy"]},{"cat":"inject","name":"Botox, Dysport, Jeuveau & Xeomin","price":"Per unit","dur":"30 min","desc":"Soften frown lines, forehead lines and crow's feet.","at":["conroe","houston","fulshear","katy"]},{"cat":"inject","name":"Dermal Fillers","price":"$50 consult","dur":"60 min","desc":"Lips, cheeks, jawline and under-eyes. Treatment can often be done the same day as your consult.","at":["conroe","houston","fulshear","katy"]},{"cat":"inject","name":"Kybella","price":"$900","dur":"60 min","desc":"Reduce fullness under the chin. Price varies by vials.","at":["conroe","houston","fulshear","katy"]},{"cat":"laser","name":"LaseMD Laser Rejuvenation","price":"$599","dur":"60 min","desc":"For uneven tone, sun damage, fine lines and texture.","at":["conroe","houston","fulshear","katy"]},{"cat":"laser","name":"Sciton BBL Photofacial","price":"$499","dur":"60 min","desc":"BroadBand Light for sun spots, redness and uneven tone.","at":["conroe","houston","fulshear","katy"]},{"cat":"laser","name":"Sciton ProFractional","price":"$1,299","dur":"90 min","desc":"Fractional laser resurfacing for wrinkles, scars and texture.","at":["conroe","houston","fulshear","katy"]},{"cat":"laser","name":"Sciton MicroLaserPeel","price":"$1,399","dur":"60 min","desc":"Light laser peel for smoother, brighter skin.","at":["conroe","houston","fulshear","katy"]},{"cat":"laser","name":"Laser Hair Reduction","price":"$599","dur":"60 min","desc":"Long-term hair reduction. Per area, per session.","at":["conroe","houston","fulshear","katy"]},{"cat":"laser","name":"Ultherapy","price":"$800","dur":"90 min","desc":"Non-surgical lifting for face, neck and chest. Per area.","at":["conroe","houston","fulshear","katy"]},{"cat":"laser","name":"EVO Microneedling","price":"$399","dur":"60 min","desc":"Collagen-boosting microneedling for smoother texture.","at":["conroe","houston","fulshear","katy"]},{"cat":"laser","name":"EVO Microneedling with PRP","price":"$699","dur":"90 min","desc":"Microneedling with your own platelet-rich plasma.","at":["conroe","houston","fulshear","katy"]},{"cat":"laser","name":"VelaShape Body Contouring","price":"$599","dur":"60 min","desc":"Smooth the look of cellulite and contour target areas.","at":["conroe"]},{"cat":"facial","name":"Custom Signature Facial","price":"$99","dur":"60 min","desc":"A personalized facial to cleanse, refresh and brighten.","at":["conroe","fulshear"]},{"cat":"facial","name":"Glo2Facial","price":"$189","dur":"60 min","desc":"Oxygenating facial for hydration, clarity or brightening.","at":["conroe","fulshear"]},{"cat":"facial","name":"Custom Chemical Peel","price":"$169","dur":"60 min","desc":"A peel chosen for your skin to even tone and texture.","at":["conroe","fulshear"]},{"cat":"facial","name":"Underarm Brightening Peel","price":"$169","dur":"60 min","desc":"Targeted peel for underarm discoloration.","at":["conroe","fulshear"]},{"cat":"facial","name":"Bikini Line Brightening Peel","price":"$199","dur":"60 min","desc":"Targeted peel for pigmentation along the bikini line.","at":["conroe","fulshear"]},{"cat":"facial","name":"Dermaplaning","price":"$50","dur":"15 min","desc":"Gentle exfoliation of dead skin and peach fuzz.","at":["conroe","houston","fulshear","katy"]},{"cat":"brow","name":"Eyebrow Wax","price":"$30","dur":"30 min","desc":"Brow shaping with wax, tweezing and trimming.","at":["conroe","houston","fulshear","katy"]},{"cat":"brow","name":"Brow Lamination","price":"$75","dur":"45 min","desc":"Fuller, groomed brows that stay in place.","at":["conroe","houston","fulshear","katy"]},{"cat":"brow","name":"Brow Wax, Lamination & Tint","price":"$130","dur":"75 min","desc":"Shape, lamination and tint in one visit.","at":["conroe","houston","fulshear","katy"]},{"cat":"brow","name":"Lash Lift & Tint","price":"$100","dur":"60 min","desc":"Lashes look curled, darker and longer.","at":["conroe","houston","fulshear","katy"]},{"cat":"brow","name":"Waxing","price":"From $17","dur":"45 min","desc":"Face and body waxing. Pick your areas at booking.","at":["conroe","houston","fulshear","katy"]},{"cat":"well","name":"Female Follow-up Pellet","price":"$899","dur":"60 min","desc":"Repeat hormone pellets for established patients.","at":["conroe","houston","fulshear","katy"]},{"cat":"well","name":"Male Pellet Procedure","price":"$1,999","dur":"60 min","desc":"Testosterone pellet insertion for men.","at":["conroe","houston","fulshear","katy"]},{"cat":"well","name":"Vaginal Rejuvenation","price":"$999","dur":"60 min","desc":"Non-surgical treatment with HIFU.","at":["conroe","fulshear"]},{"cat":"well","name":"ED Shockwave Therapy","price":"$500","dur":"30 min","desc":"Low-intensity shockwave sessions. Per session.","at":["conroe","fulshear"]},{"cat":"well","name":"PRP Hair Restoration","price":"$699","dur":"60 min","desc":"Your own platelet-rich plasma to support hair growth.","at":["conroe","houston","fulshear","katy"]},{"cat":"well","name":"Peptide Therapy","price":"$100 consult","dur":"30 min","desc":"In-office visit with Dr. Alvey to see if peptide therapy fits your goals.","at":["houston","katy"]},{"cat":"well","name":"Medical Weight Loss (GLP-1)","price":"$100 consult","dur":"30 min","desc":"In-office visit about weight loss options, including GLP-1 medications.","at":["houston","katy"]},{"cat":"well","name":"Hormone Replacement Therapy (HRT)","price":"$100 consult","dur":"30 min","desc":"In-office visit about symptoms and hormone therapy options.","at":["houston","katy"]},{"cat":"tele","name":"Medical Weight Loss Consult","price":"$100","dur":"30 min","desc":"Video visit about your goals, including GLP-1 options.","at":["tele"]},{"cat":"tele","name":"Peptide Therapy Consult","price":"$100","dur":"30 min","desc":"Video visit to see if peptide therapy fits you.","at":["tele"]},{"cat":"tele","name":"Hormone Optimization Consult","price":"$100","dur":"30 min","desc":"Video visit about symptoms and hormone therapy.","at":["tele"]},{"cat":"tele","name":"ED Consult","price":"$100","dur":"30 min","desc":"Confidential video visit about ED treatment options.","at":["tele"]},{"cat":"tele","name":"Vyleesi Consult","price":"$100","dur":"30 min","desc":"Confidential video visit about low sexual desire.","at":["tele"]},{"cat":"tele","name":"Refill Check-In","price":"$50","dur":"30 min","desc":"Quick check-in with your provider before a refill.","at":["tele"]}],"menu":{"conroe":"https://www.optimantra.com/optimus/patient/patientaccess/servicesall?pid=M2hRWi96bXhEYm1lc1RmL0d2eVZ0UT09&lid=dWlWZGxqOUtQNGxWRWhYQlF3VUdEdz09","houston":"https://www.optimantra.com/optimus/patient/patientaccess/servicesall?pid=bDI6bmU5RWtKNzNUbysrcXIrTU56RHRZTnF1SWIzOGJuSUFuRlBXNjFlclQrTGJ4ZWErbTU3dVNmN0JLOFBXRHBJcQ%3D%3D&lid=bDI6aDd6VW5jOTFNd3RrY3RKMXZJZU9aVVNaY3k0dVJUWE1ZUXRESWVydS9ta0ZiQm5VdmVsWUR2U0t2S2tWL3Jmbw%3D%3D","fulshear":"https://www.optimantra.com/optimus/patient/patientaccess/servicesall?pid=bDI6cmxiakFDSy8ySW8wZHVTejJSYkFyaXdSc1pQUy9MaUtrWVk3UFNLTlo4TUVGTXR5MVBZN1U1MjFtN2JIZStCVQ%3D%3D&lid=bDI6cHVUaGNSRkZqNEpRQllXc1YzcjlVckp3NmxHdnZXOWY3dDdnaFlFUWtjUSt3SHE5OHNLTEVhMVhPZ1lnY1g0RQ%3D%3D","katy":"https://www.optimantra.com/optimus/patient/patientaccess/servicesall?pid=bDI6VGRsdVdDSk9mTjZLeVU2VjhwVW5oSDVUU2t2KzdCbHFENlR0LzYyYzhzUU8ra3JLMDdxYjFnTjNtOG1OSWlTVg%3D%3D&lid=bDI6UnBtNXpZeTA5TWovNjhScG1keWdNUzYvR2doeUNYWWZHL1J3aFhHM054Tk4xOWpKbER6b0tOK3BZd2JXak9UQQ%3D%3D","tele":"https://www.optimantra.com/optimus/patient/patientaccess/servicesall?pid=M1J6dXUzY0VsRnhnaDBUOFExS1Z1QT09&lid=amZtR1RlZVBQdnoxLzNyQ0Rvdzg2Zz09"}};
+var LOCS=[{id:'conroe',name:'Conroe',sub:'3508 W. Davis'},{id:'houston',name:'Houston',sub:'6806 Longpoint Rd'},{id:'fulshear',name:'Fulshear',sub:'30417 5th St, Ste C'},{id:'katy',name:'Katy',sub:'1227 Grand W Blvd'},{id:'tele',name:'Telehealth',sub:'Video visit · 16 states'}];
+var CATS=[{id:'consult',label:'Consultations'},{id:'inject',label:'Injectables'},{id:'laser',label:'Lasers & Skin'},{id:'facial',label:'Facials & Peels'},{id:'brow',label:'Brows, Lashes & Waxing'},{id:'well',label:'Wellness'},{id:'tele',label:'Telehealth'}];
+var S={loc:'conroe',tab:'all',pick:null};
+try{var q=new URLSearchParams(location.search).get('location');if(q&&LOCS.some(function(l){return l.id===q}))S.loc=q;}catch(e){}
+function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function render(){
+ var avail=DATA.items.filter(function(s){return s.at.indexOf(S.loc)>-1});
+ var cats=CATS.filter(function(c){return avail.some(function(s){return s.cat===c.id})});
+ if(!cats.some(function(c){return c.id===S.tab}))S.tab='all';
+ var L=document.getElementById('locs');L.innerHTML='';
+ LOCS.forEach(function(l){var b=el('button','chip'+(l.id===S.loc?' on':''),'<b>'+l.name+'</b><small>'+l.sub+'</small>');b.onclick=function(){S.loc=l.id;S.tab='all';S.pick=null;render()};L.appendChild(b)});
+ var T=document.getElementById('tabs');T.innerHTML='';
+ [{id:'all',label:'All treatments'}].concat(cats).forEach(function(c){var b=el('button','tab'+(c.id===S.tab?' on':''),esc(c.label));b.onclick=function(){S.tab=c.id;render()};T.appendChild(b)});
+ document.getElementById('promo').style.display=(S.loc!=='tele'&&S.tab==='all')?'block':'none';[].forEach.call(document.querySelectorAll('.pcard'),function(p){p.classList.toggle('sel',!!(S.pick&&S.pick.offer===p.getAttribute('data-offer')))});
+ var list=document.getElementById('list');list.innerHTML='';
+ cats.filter(function(c){return S.tab==='all'||c.id===S.tab}).forEach(function(c){
+  list.appendChild(el('h3',null,esc(c.label)));var g=el('div','grid');
+  avail.filter(function(s){return s.cat===c.id}).forEach(function(s){
+   var on=S.pick&&S.pick.name===s.name;
+   var d=el('div','card'+(on?' on':''),'<div class="row"><span class="nm">'+esc(s.name)+'</span><span class="pr">'+esc(s.price)+'</span></div><p class="ds">'+esc(s.desc)+'</p><div class="ft"><span class="du">'+s.dur+'</span></div>');
+   var b=el('button','book',on?'Selected':'Book');b.onclick=function(){S.pick={name:s.name,price:s.price,url:DATA.menu[S.loc]};render()};
+   d.querySelector('.ft').appendChild(b);g.appendChild(d)});
+  list.appendChild(g)});
+ var bar=document.getElementById('bar');
+ if(S.pick){var ln=LOCS.filter(function(l){return l.id===S.loc})[0].name.toUpperCase();
+  document.getElementById('barLoc').textContent=S.loc==='tele'?'TELEHEALTH - IDENTITY AESTHETICS':ln+' - IDENTITY AESTHETICS';
+  document.getElementById('barName').textContent=S.pick.name;
+  document.getElementById('barPrice').textContent='· '+S.pick.price;
+  document.getElementById('barGo').href=S.pick.url;document.getElementById('barTip').textContent='On the next screen, tap “'+S.pick.name+'”';bar.classList.add('show')}else bar.classList.remove('show');
+}
+document.getElementById('promoBtn').onclick=function(){S.pick={name:'Holiday Promotion',price:'Pick your specials next',url:DATA.menu[S.loc]};render()};
+render();
+
+[].forEach.call(document.querySelectorAll('.pcard'),function(p){p.onclick=function(){var o=p.getAttribute('data-offer');S.pick={name:'Holiday Promotion',price:o,offer:o,url:DATA.menu[S.loc]};render()}});
+(function(){
+ var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+ document.addEventListener('pointerdown',function(e){var t=e.target.closest&&e.target.closest('.chip,.tab,.book,.pcard');if(!t||reduce)return;var r=t.getBoundingClientRect(),s=Math.max(r.width,r.height)*2.2,d=document.createElement('span');d.className='ripple';d.style.left=e.clientX+'px';d.style.top=e.clientY+'px';d.style.width=d.style.height=s+'px';document.body.appendChild(d);setTimeout(function(){d.remove()},700)});
+ document.addEventListener('mousemove',function(e){var c=e.target.closest&&e.target.closest('.card');if(c){var r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')}
+  var p=e.target.closest&&e.target.closest('.pcard');if(p&&!reduce){var q=p.getBoundingClientRect(),x=(e.clientX-q.left)/q.width,y=(e.clientY-q.top)/q.height,k=p.classList.contains('wide')?3:8;p.style.transform='rotateX('+((.5-y)*k)+'deg) rotateY('+((x-.5)*k)+'deg) translateY(-4px)';p.style.setProperty('--gx',x*100+'%');p.style.setProperty('--gy',y*100+'%')}});
+ document.addEventListener('mouseout',function(e){var p=e.target.closest&&e.target.closest('.pcard');if(p&&!p.contains(e.relatedTarget))p.style.transform=''});
+})();
+</script>
+</body>
+</html>
